@@ -2284,12 +2284,12 @@
 				<key>2</key>
 				<dict>
 					<key>name</key>
-					<string>punctuation.section.interpolation.begin.matlab</string>
+					<string>punctuation.section.interpolation.begin.matlab keyword.operator.shell-escape.matlab</string>
 				</dict>
 				<key>3</key>
 				<dict>
 					<key>name</key>
-					<string>source.shell.embedded.matlab</string>
+					<string>string.unquoted.shell-command.matlab source.shell.embedded.matlab</string>
 					<key>patterns</key>
 					<array>
 						<dict>
@@ -2300,7 +2300,7 @@
 				</dict>
 			</dict>
 			<key>match</key>
-			<string>^\s*((!)(.*)$\n?)</string>
+			<string>(?:^|(?&lt;=[,;]))\s*((!)(.*)$\n?)</string>
 		</dict>
 		<key>string_quoted_double</key>
 		<dict>
