@@ -229,9 +229,9 @@
 					<key>name</key>
 					<string>meta.parameters.matlab</string>
 					<key>begin</key>
-					<string>(?&lt;=\))[^\S\n]*(\()?</string>
+					<string>(?&lt;=\))[^\S\n]*(\()</string>
 					<key>end</key>
-					<string>(\))?[^\S\n]*(?=;|,|(?&lt;!(?:\.{3}.*))\n|%)</string>
+					<string>(\))|(?=;|,|(?&lt;!(?:\.{3}.*))\n|%)</string>
 					<key>beginCaptures</key>
 					<dict>
 						<key>1</key>
@@ -261,12 +261,31 @@
 					</array>
 				</dict>
 				<dict>
+					<key>name</key>
+					<string>meta.parameters.matlab</string>
+					<key>begin</key>
+					<string>(?&lt;=\))</string>
+					<key>end</key>
+					<string>[^\S\n]*(?=;|,|\)|\]|\}|(?&lt;!(?:\.{3}.*))\n|%)</string>
+					<key>patterns</key>
+					<array>
+						<dict>
+							<key>include</key>
+							<string>$self</string>
+						</dict>
+						<dict>
+							<key>include</key>
+							<string>#line_continuation</string>
+						</dict>
+					</array>
+				</dict>
+				<dict>
 					<key>include</key>
 					<string>#line_continuation</string>
 				</dict>
 			</array>
 			<key>end</key>
-			<string>(?=;|,|(?&lt;!(?:\.{3}.*))\n|%)</string>
+			<string>(?=;|,|\)|\]|\}|(?&lt;!(?:\.{3}.*))\n|%)</string>
 		</dict>
 		<key>blocks</key>
 		<dict>
